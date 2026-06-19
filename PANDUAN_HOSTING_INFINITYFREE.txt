@@ -1,0 +1,77 @@
+==========================================================
+PANDUAN HOSTING KOSWAP DI INFINITYFREE
+==========================================================
+
+KENAPA UPLOAD STUCK 50%?
+File asli ada folder uploads/ isi gambar test besar (8.8MB).
+File itu sudah DIHAPUS di zip ini. Sekarang total project
+cuma ~276KB, jadi upload harusnya lancar.
+
+==========================================================
+LANGKAH-LANGKAH HOSTING
+==========================================================
+
+1. BUAT AKUN & HOSTING DI INFINITYFREE
+   - Daftar di https://infinityfree.net
+   - Buat hosting baru (pilih subdomain gratis, misal:
+     namakamu.infinityfreeapp.com)
+
+2. BUAT DATABASE MYSQL
+   - Masuk ke "MySQL Databases" di panel InfinityFree
+   - Buat database baru, catat:
+       DB Host     (contoh: sqlXXX.infinityfree.com)
+       DB Name     (contoh: epiz_xxxxx_kosswap)
+       DB User     (sama dengan DB Name)
+       DB Password (yang kamu buat)
+
+3. IMPORT DATABASE
+   - Buka phpMyAdmin dari panel InfinityFree
+   - Pilih database yang sudah dibuat
+   - Klik tab "Import" -> upload file kosswap.sql
+   - Klik "Go"
+
+4. EDIT db.php SEBELUM UPLOAD
+   Buka db.php, ganti bagian ini sesuai data dari langkah 2:
+
+   $host     = 'sqlXXX.infinityfree.com';   // DB Host dari panel
+   $dbname   = 'epiz_xxxxx_kosswap';        // DB Name dari panel
+   $username = 'epiz_xxxxx';                // DB User dari panel
+   $password = 'PASSWORD_KAMU';             // DB Password dari panel
+
+5. UPLOAD FILE VIA FTP (LEBIH STABIL DARI FILE MANAGER)
+   - Gunakan FileZilla (gratis): https://filezilla-project.org
+   - Data FTP ada di panel InfinityFree -> "FTP Details"
+   - Upload SEMUA isi folder kosswap_fixed/ ke folder
+     htdocs/ di server (BUKAN folder kosswap_fixed itu
+     sendiri, tapi ISI di dalamnya)
+   - Pastikan folder "uploads/" ikut terupload dan
+     permission-nya 755 (klik kanan -> File permissions)
+
+6. AKSES WEBSITE
+   - Tunggu 10-15 menit untuk DNS aktif
+   - Buka namakamu.infinityfreeapp.com
+   - Untuk admin: namakamu.infinityfreeapp.com/admin_login.php
+
+==========================================================
+TIPS KALAU MASIH GAGAL UPLOAD
+==========================================================
+- JANGAN upload via "Online File Manager" bawaan InfinityFree
+  untuk banyak file sekaligus - sering timeout/stuck.
+  Pakai FTP (FileZilla) lebih stabil.
+- Kalau upload via File Manager, upload satu-satu file besar
+  dulu (index.html, admin.php), baru folder api/ dan uploads/.
+- Pastikan koneksi internet stabil saat upload.
+- File ZIP bisa diupload lalu di-extract langsung di File
+  Manager InfinityFree (klik kanan file zip -> Extract) -
+  ini lebih cepat daripada upload banyak file kecil satu-satu.
+
+==========================================================
+CHAT & DATABASE TETAP TERHUBUNG
+==========================================================
+Karena semua data (chat, produk, rating, penjualan) disimpan
+di MySQL InfinityFree, selama db.php sudah diarahkan ke
+database InfinityFree (langkah 4), maka:
+- Chat antar user akan tersimpan permanen di server
+- Data barang yang diposting akan otomatis muncul di
+  dashboard admin (tab Produk & Penjualan)
+- Rating/ulasan akan tersimpan dan muncul di halaman produk
